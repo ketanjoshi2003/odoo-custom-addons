@@ -13,6 +13,7 @@
     'views/menus.xml',
     'views/stock_move_view.xml',
     'views/product_views.xml',
+    'views/product_search_inherit.xml',
     'views/stock_views.xml',
     'views/sale_views.xml',
     'views/profit_views.xml',

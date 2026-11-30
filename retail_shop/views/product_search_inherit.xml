@@ -1,0 +1,21 @@
+<odoo>
+    <record id="view_retail_product_search_inherit" model="ir.ui.view">
+        <field name="name">retail.product.search.inherit</field>
+        <field name="model">retail.product</field>
+        <field name="inherit_id" ref="retail_shop.view_retail_product_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sku']" position="attributes">
+                <attribute name="string">Product SKU</attribute>
+            </xpath>
+
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <separator />
+                <filter string="Low Stock" name="low_stock"
+                    domain="[('available_quantity', '&lt;', 10)]" />
+                <filter string="Out of Stock" name="out_of_stock"
+                    domain="[('available_quantity', '=', 0)]" />
+                <filter string="Created Date" name="created_date" date="create_date" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

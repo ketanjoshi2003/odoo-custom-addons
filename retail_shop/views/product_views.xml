@@ -80,6 +80,24 @@
             </kanban>
         </field>
     </record>
+
+    <record id="view_retail_product_search" model="ir.ui.view">
+        <field name="name">retail.product.search</field>
+        <field name="model">retail.product</field>
+        <field name="arch" type="xml">
+            <search string="Products">
+                <field name="name" />
+                <field name="sku" />
+                <filter string="Active" name="active" domain="[('active', '=', True)]" />
+                <filter string="Inactive" name="inactive" domain="[('active', '=', False)]" />
+                <group>
+                    <filter string="By Date" name="group_by_date" domain="[]"
+                        context="{'group_by': 'create_date'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_retail_product" model="ir.actions.act_window">
         <field name="name">Products</field>
         <field name="res_model">retail.product</field>

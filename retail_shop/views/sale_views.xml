@@ -53,7 +53,7 @@
             <kanban
                 default_group_by="state"
                 class="o_kanban_small_column"
-                records_draggable="true">
+                records_draggable="False">
                 <field name="name" />
                 <field name="state" />
                 <field name="product_id" />
@@ -157,6 +157,28 @@
             </pivot>
         </field>
     </record>
+
+
+        <record id="view_retail_sale_search" model="ir.ui.view">
+        <field name="name">retail.sale.search</field>
+        <field name="model">retail.sale</field>
+        <field name="arch" type="xml">
+            <search string="Sales">
+                <field name="name" />
+                <field name="product_id" />
+                <field name="customer_id" />
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]" />
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]" />
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]" />
+
+                <group>
+                    <filter string="By Date" name="group_by_date" domain="[]"
+                        context="{'group_by': 'datetime'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_sale" model="ir.actions.act_window">
         <field name="name">Sale</field>
         <field name="res_model">retail.sale</field>
