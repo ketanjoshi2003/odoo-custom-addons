@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+id_vehicle,service.vehicle,model_service_vehicle,,1,1,1,1
+id_service,service.service,model_service_service,,1,1,1,1
+id_customer,service.customer,model_service_customer,,1,1,1,1
+id_booking,service.booking,model_service_booking,,1,1,1,1

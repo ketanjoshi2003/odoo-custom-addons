@@ -1,0 +1,21 @@
+{
+    'name': 'vehicle service',
+    'version': '1.0',
+    'summary': 'Trainee Vehicle Service',
+    'description': 'The trainee vehicle service module provides functionality for managing vehicle services for trainees.',
+    'author': 'Ketan',
+    'category': 'Tools',
+    'data': [
+        'views/menus.xml',
+        'views/vehicle.xml',
+        'views/service.xml',
+        'views/customer.xml',
+        'views/booking.xml',
+        'security/ir.model.access.csv',
+    ],
+    'depends': ['base'],
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

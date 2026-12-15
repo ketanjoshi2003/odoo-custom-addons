@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_registration_list" model="ir.ui.view">
+        <field name="name">registration.list</field>
+        <field name="model">event.registration</field>
+        <field name="arch" type="xml">
+            <list string="Registrations">
+
+                <field name="reg_num" />
+                <field name="is_event_customer" />
+                <field name="event_type" />
+                <field name="date" />
+                <field name="phone" />
+                <field name="email" />
+                <field name="event_charge" />
+                <field name="quantity" />
+                <field name="total_ammount" readonly="1" />
+                <field name="duration" />
+                <field name="organizers" widget="many2many_tags" />
+                <field name="confirmation_note" />
+                <field name="completion_note" />
+                <field name="notes" />
+                <field name="status" />
+
+            </list>
+        </field>
+    </record>
+
+    <record id="view_registration_form" model="ir.ui.view">
+        <field name="name">registration.form</field>
+        <field name="model">event.registration</field>
+        <field name="arch" type="xml">
+            <form string="Registr   ation">
+                <header>
+                    <field name="status" widget="statusbar" />
+
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"
+                        invisible="status != 'draft'" />
+
+                    <button name="action_start_event" string="Start Event" type="object"
+                        class="btn-primary" invisible="status != 'confirmed'" />
+
+                    <button name="action_complete" string="Complete" type="object"
+                        class="btn-primary" invisible="status != 'in_progress'" />
+
+                    <button name="action_cancelled" string="Cancel" type="object"
+                        invisible="status != 'draft' and status != 'confirmed'" />
+
+                    <button name="action_reset" string="Reset" type="object"
+                        invisible="status == 'in_progress' or status == 'draft' or status == 'confirmed' or status=='done'" />
+
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+
+                        <button name="action_view_event_lines"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="oi-schedule-today">
+
+                            <field name="event_line_count"
+                                widget="statinfo"
+                                string="Event Lines" />
+
+                        </button>
+
+                    </div>
+                    <group>
+                        <field name="reg_num" readonly="id != False" />
+                        <field name="is_event_customer" domain="[('is_event_customer', '=', True)]" />
+                        <field name="event_type" />
+                        <field name="date" />
+                        <field name="phone" />
+                        <field name="email" />
+                        <field name="event_charge" />
+                        <field name="quantity" />
+                        <field name="total_ammount" readonly="1" />
+                        <field name="duration" />
+                        <field name="organizers" widget="many2many_tags" />
+                        <field name="confirmation_note" />
+                        <field name="completion_note" />
+                        <field name="notes" />
+                        <field name="status" />
+
+                    </group>
+                    <notebook>
+
+                        <page name="Event Line">
+                            <field name="event_line_ids">
+                                <list editable="bottom">
+                                    <field name="event_item" />
+                                    <field name="description" />
+                                    <field name="quantity" />
+                                    <field name="unit_price" />
+                                    <field name="subtotal" />
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_registration_search" model="ir.ui.view">
+        <field name="name">event.search</field>
+        <field name="model">event.registration</field>
+        <field name="arch" type="xml">
+            <search string="Registrations">
+
+                <field name="reg_num" />
+                <field name="is_event_customer" />
+                <filter name="filter_draft" string="Draft"
+                    domain="[('status', '=', 'draft')]" />
+                <filter name="filter_confirmed" string="Confirmed"
+                    domain="[('status', '=', 'confirmed')]" />
+                <filter name="filter_in_progress" string="In Progress"
+                    domain="[('status', '=', 'in_progress')]" />
+                <filter name="filter_done" string="Done"
+                    domain="[('status', '=', 'done')]" />
+                <filter name="filter_cancelled" string="Cancelled"
+                    domain="[('status', '=', 'cancelled')]" />
+
+                <group>
+                    <filter name="group_by_status" string="Status"
+                        context="{'group_by': 'status'}" />
+
+                    <filter name="group_by_event" string="Event"
+                        context="{'group_by': 'event_type'}" />
+                    <filter name="group_by_date" string="Event Date"
+                        context="{'group_by': 'date'}" />
+
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_registration" model="ir.actions.act_window">
+        <field name="name">Registration</field>
+        <field name="res_model">event.registration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_registration" name="Event Registration"
+        parent="menu_demo_template_root"
+        action="action_registration" sequence="2" />
+</odoo>

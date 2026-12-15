@@ -1,0 +1,46 @@
+<odoo>
+    <menuitem
+        id="menu_practice_root"
+        name="INHERITANCE"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_partner_loyalty"
+        name="Partners"
+        parent="menu_practice_root"
+        action="action_partner_loyality"
+        sequence="1"
+    />
+
+    <menuitem
+        id="menu_sales_root"
+        name="Sales"
+        parent="menu_practice_root"
+        action="action_sales"
+        sequence="2"
+    />
+    <menuitem
+        id="menu_doc_root"
+        name="Doctors"
+        parent="menu_practice_root"
+        action="action_doctor"
+        sequence="3"
+    />
+    <menuitem
+        id="menu_stud_root"
+        name="Students"
+        parent="menu_practice_root"
+        action="action_stud"
+        sequence="4"
+    />
+    <odoo>
+        <menuitem
+            id="menu_student_settings"
+            name="Student Settings"
+            parent="sale.menu_sale_config"
+            action="action_stud"
+            sequence="3"
+        />  
+    </odoo>
+</odoo>

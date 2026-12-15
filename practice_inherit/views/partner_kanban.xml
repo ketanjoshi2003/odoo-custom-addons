@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_partner_kanban" model="ir.ui.view">
+        <field name="name">partner.kanban</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view" />
+
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="loyalty_points" />
+            </xpath>
+
+
+            <xpath expr="//t[@t-name='card']/main/div[1]" position="inside">
+                <field name="loyalty_points" />
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

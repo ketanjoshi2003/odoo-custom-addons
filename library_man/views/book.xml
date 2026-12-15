@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_library_book_list"
+        model="ir.ui.view">
+        <field name="name">library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="author_id" />
+                <field name="price" />
+                <field name="discount" invisible="discount==0" />
+                <field name="discount_price" invisible="discount==0" />
+                <field name="publication_date" />
+                <field name="genre_ids" widget="many2many_tags" />
+
+            </list>
+        </field>
+    </record>
+
+    <record id="view_library_book_form"
+        model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="author_id" />
+                        <field name="img" widget="image" options="{'size': [100, 100]}" />
+                        <field name="price" />
+                        <field name="discount" invisible="discount == 0" />
+                        <field name="discount_price" invisible="discount == 0" />
+                        <field name="publication_date" />
+                        <field name="genre_ids" widget="many2many_tags" />
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_library_book_kanban" model="ir.ui.view">
+        <field name="name">library.book.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+
+                            <div class="o_kanban_image">
+                                <field name="img" widget="image" />
+                            </div>
+
+                            <div class="o_kanban_details">
+                                <strong>
+                                    <field name="name" />
+                                </strong>
+                                <div>
+                                    <field name="author_id" />
+                                </div>
+                                <div>
+                                    <field name="price" />
+                                </div>
+                                <div>
+                                    <field name="discount" invisible="discount == 0" />
+                                </div>
+                                <div>
+                                    <field name="discount_price" invisible="discount == 0" />
+
+                                </div>
+                                <div>
+                                    <field name="publication_date" />
+                                </div>  
+                                <div>
+                                    <field name="genre_ids" />
+                                </div>
+
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+
+    </record>
+
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="author_id" />
+                <filter name="Price_below_9" string="Price below 9" domain="[('price','&lt;',9)]" />
+                <group>
+                    <filter string="Author" name="group_by" context="{'group_by':'author_id'}" />
+                </group>
+            </search>
+        </field>
+
+    </record>
+
+
+    <record id="action_library_book"
+        model="ir.actions.act_window">
+        <field name="name">book</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_library_book_search" />
+    </record>
+
+    <menuitem id="menu_library_root"
+        name="Library" />
+
+    <menuitem id="menu_library_book"
+        name="Book"
+        parent="menu_library_root"
+        action="action_library_book" />
+
+</odoo>

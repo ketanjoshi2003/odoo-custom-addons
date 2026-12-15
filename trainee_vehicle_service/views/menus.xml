@@ -1,0 +1,3 @@
+<odoo>
+    <menuitem id="menu_trainee_vehicle_service" name="Vehicle Service" sequence="1"/>
+</odoo>

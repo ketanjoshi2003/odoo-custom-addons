@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==========================================================
+         DEMO CUSTOMERS (res.partner)
+         ========================================================== -->
+    <record id="partner_priya" model="res.partner">
+        <field name="name">Priya Sharma</field>
+        <field name="email">priya.sharma@example.com</field>
+        <field name="phone">+91 98200 11001</field>
+        <field name="is_event_customer" eval="True"/>
+        <field name="customer_code">CUST-001</field>
+    </record>
+
+    <record id="partner_arjun" model="res.partner">
+        <field name="name">Arjun Mehta</field>
+        <field name="email">arjun.mehta@example.com</field>
+        <field name="phone">+91 98200 11002</field>
+        <field name="is_event_customer" eval="True"/>
+        <field name="customer_code">CUST-002</field>
+    </record>
+
+    <record id="partner_neha" model="res.partner">
+        <field name="name">Neha Verma</field>
+        <field name="email">neha.verma@example.com</field>
+        <field name="phone">+91 98200 11003</field>
+        <field name="is_event_customer" eval="True"/>
+        <field name="customer_code">CUST-003</field>
+    </record>
+
+    <record id="partner_rohan" model="res.partner">
+        <field name="name">Rohan Desai</field>
+        <field name="email">rohan.desai@example.com</field>
+        <field name="phone">+91 98200 11004</field>
+        <field name="is_event_customer" eval="True"/>
+        <field name="customer_code">CUST-004</field>
+    </record>
+
+    <!-- ==========================================================
+         DEMO EVENT TYPES
+         ========================================================== -->
+    <record id="event_tech_conf" model="event.type">
+        <field name="name">Tech Innovators Conference 2026</field>
+        <field name="code">TIC-2026</field>
+        <field name="description">Two-day conference on AI, cloud and modern web development with industry speakers.</field>
+        <field name="charge">4500.0</field>
+        <field name="duration">8.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="event_odoo_workshop" model="event.type">
+        <field name="name">Odoo Development Workshop</field>
+        <field name="code">ODW-101</field>
+        <field name="description">Hands-on workshop covering Odoo models, views, security and wizards.</field>
+        <field name="charge">2500.0</field>
+        <field name="duration">6.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="event_music_fest" model="event.type">
+        <field name="name">Sunset Music Festival</field>
+        <field name="code">SMF-2026</field>
+        <field name="description">Open-air music festival featuring live bands and food stalls.</field>
+        <field name="charge">1500.0</field>
+        <field name="duration">5.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="event_startup_pitch" model="event.type">
+        <field name="name">Startup Pitch Night</field>
+        <field name="code">SPN-2026</field>
+        <field name="description">Early-stage founders pitch to investors followed by networking.</field>
+        <field name="charge">800.0</field>
+        <field name="duration">3.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==========================================================
+         DEMO ORGANIZERS
+         ========================================================== -->
+    <record id="org_anita" model="event.organizer">
+        <field name="name">Anita Rao</field>
+        <field name="phone">+91 99870 22001</field>
+        <field name="email">anita.rao@example.com</field>
+        <field name="experience">8</field>
+        <field name="event_ids" ref="event_tech_conf"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="org_vikram" model="event.organizer">
+        <field name="name">Vikram Singh</field>
+        <field name="phone">+91 99870 22002</field>
+        <field name="email">vikram.singh@example.com</field>
+        <field name="experience">12</field>
+        <field name="event_ids" ref="event_odoo_workshop"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="org_sana" model="event.organizer">
+        <field name="name">Sana Kapoor</field>
+        <field name="phone">+91 99870 22003</field>
+        <field name="email">sana.kapoor@example.com</field>
+        <field name="experience">5</field>
+        <field name="event_ids" ref="event_music_fest"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="org_kabir" model="event.organizer">
+        <field name="name">Kabir Nair</field>
+        <field name="phone">+91 99870 22004</field>
+        <field name="email">kabir.nair@example.com</field>
+        <field name="experience">3</field>
+        <field name="event_ids" ref="event_startup_pitch"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==========================================================
+         DEMO REGISTRATIONS
+         ========================================================== -->
+    <record id="reg_priya_conf" model="event.registration">
+        <field name="reg_num">REG-2026-001</field>
+        <field name="is_event_customer" ref="partner_priya"/>
+        <field name="event_type" ref="event_tech_conf"/>
+        <field name="date" eval="(DateTime.today() + timedelta(days=45)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 98200 11001</field>
+        <field name="email">priya.sharma@example.com</field>
+        <field name="quantity">2</field>
+        <field name="organizers" eval="[(6, 0, [ref('org_anita')])]"/>
+        <field name="confirmation_note">Registration Confirmed. Passes sent by email.</field>
+        <field name="notes">Vegetarian meal requested for both attendees.</field>
+        <field name="status">confirmed</field>
+        <field name="event_line_ids" eval="[
+            (0, 0, {
+                'event_item': ref('event_tech_conf'),
+                'description': 'Conference pass (2 days)',
+                'quantity': 2,
+                'unit_price': 4500.0,
+            }),
+            (0, 0, {
+                'event_item': ref('event_odoo_workshop'),
+                'description': 'Optional Odoo workshop add-on',
+                'quantity': 1,
+                'unit_price': 2500.0,
+            }),
+        ]"/>
+    </record>
+
+    <record id="reg_arjun_draft" model="event.registration">
+        <field name="reg_num">REG-2026-002</field>
+        <field name="is_event_customer" ref="partner_arjun"/>
+        <field name="event_type" ref="event_odoo_workshop"/>
+        <field name="date" eval="(DateTime.today() + timedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 98200 11002</field>
+        <field name="email">arjun.mehta@example.com</field>
+        <field name="quantity">1</field>
+        <field name="organizers" eval="[(6, 0, [ref('org_vikram')])]"/>
+        <field name="notes">Waiting for payment confirmation.</field>
+        <field name="status">draft</field>
+        <field name="event_line_ids" eval="[
+            (0, 0, {
+                'event_item': ref('event_odoo_workshop'),
+                'description': 'Workshop seat',
+                'quantity': 1,
+                'unit_price': 2500.0,
+            }),
+        ]"/>
+    </record>
+
+    <record id="reg_neha_progress" model="event.registration">
+        <field name="reg_num">REG-2026-003</field>
+        <field name="is_event_customer" ref="partner_neha"/>
+        <field name="event_type" ref="event_music_fest"/>
+        <field name="date" eval="(DateTime.today() + timedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 98200 11003</field>
+        <field name="email">neha.verma@example.com</field>
+        <field name="quantity">3</field>
+        <field name="organizers" eval="[(6, 0, [ref('org_sana')])]"/>
+        <field name="confirmation_note">Registration Confirmed. Group booking of 3.</field>
+        <field name="notes">Group entry from Gate 2.</field>
+        <field name="status">in_progress</field>
+        <field name="event_line_ids" eval="[
+            (0, 0, {
+                'event_item': ref('event_music_fest'),
+                'description': 'Festival entry pass',
+                'quantity': 3,
+                'unit_price': 1500.0,
+            }),
+        ]"/>
+    </record>
+
+    <record id="reg_rohan_done" model="event.registration">
+        <field name="reg_num">REG-2026-004</field>
+        <field name="is_event_customer" ref="partner_rohan"/>
+        <field name="event_type" ref="event_startup_pitch"/>
+        <field name="date" eval="(DateTime.today() - timedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 98200 11004</field>
+        <field name="email">rohan.desai@example.com</field>
+        <field name="quantity">1</field>
+        <field name="organizers" eval="[(6, 0, [ref('org_kabir')])]"/>
+        <field name="confirmation_note">Registration Confirmed.</field>
+        <field name="completion_note">Event Comlpeted Successfully.</field>
+        <field name="status">done</field>
+        <field name="event_line_ids" eval="[
+            (0, 0, {
+                'event_item': ref('event_startup_pitch'),
+                'description': 'Pitch night entry',
+                'quantity': 1,
+                'unit_price': 800.0,
+            }),
+        ]"/>
+    </record>
+
+    <record id="reg_priya_cancelled" model="event.registration">
+        <field name="reg_num">REG-2026-005</field>
+        <field name="is_event_customer" ref="partner_priya"/>
+        <field name="event_type" ref="event_music_fest"/>
+        <field name="date" eval="(DateTime.today() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="phone">+91 98200 11001</field>
+        <field name="email">priya.sharma@example.com</field>
+        <field name="quantity">4</field>
+        <field name="organizers" eval="[(6, 0, [ref('org_sana')])]"/>
+        <field name="notes">Cancelled due to travel plans; refund processed.</field>
+        <field name="status">cancelled</field>
+        <field name="event_line_ids" eval="[
+            (0, 0, {
+                'event_item': ref('event_music_fest'),
+                'description': 'Festival entry pass (cancelled)',
+                'quantity': 4,
+                'unit_price': 1500.0,
+            }),
+        ]"/>
+    </record>
+
+</odoo>
