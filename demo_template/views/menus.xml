@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <!-- CHANGE ME: rename the root menu (and any child menus in the other view file). -->
-    <menuitem id="menu_demo_template_root" name="Demo Template" sequence="1"/>
-</odoo>
